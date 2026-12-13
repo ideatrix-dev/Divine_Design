@@ -1,0 +1,2 @@
+export const WHATSAPP_NUMBER = '910000000000';
+export const PHONE_NUMBER = '+910000000000';

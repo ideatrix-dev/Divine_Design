@@ -1,8 +1,8 @@
 import { useState } from 'react';
+import { WHATSAPP_NUMBER } from '../data/contact.js';
 
 const homeTypes = ['2 BHK apartment', '3 BHK apartment', '4 BHK or villa', 'Own house'];
 const budgets = ['₹5–10 lakh', '₹10–20 lakh', '₹20–40 lakh', 'Above ₹40 lakh'];
-const WHATSAPP_NUMBER = '910000000000';
 
 export default function QuoteForm() {
   const [name, setName] = useState('');

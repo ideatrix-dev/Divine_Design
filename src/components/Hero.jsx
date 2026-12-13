@@ -20,7 +20,7 @@ export default function Hero({ slide }) {
         </span>
       </div>
       <div className="wrap">
-        <div>
+        <div className="hero-copy">
           <h1>Beautiful, rich-looking homes in Bangalore, made with care</h1>
           <p className="lead">
             We plan, build and set up everything for your home: kitchen, wardrobes, hall and

@@ -1,8 +1,8 @@
 const stats = [
-  { value: '500+', label: 'Homes finished' },
-  { value: '15 yrs', label: 'Warranty on materials' },
-  { value: '45 days', label: 'Usual time to finish' },
-  { value: '100%', label: 'Made by our own team' },
+  { value: "10+", label: "Homes finished" },
+  { value: "10 yrs", label: "Warranty on materials" },
+  { value: "45 days", label: "Usual time to finish" },
+  { value: "100%", label: "Made by our own team" },
 ];
 
 export default function Stats() {

@@ -1,8 +1,9 @@
 const links = [
-  { href: '#services', label: 'What we do' },
-  { href: '#process', label: 'Steps' },
-  { href: '#work', label: 'Our homes' },
-  { href: '#faq', label: 'Questions' },
+  { href: "#services", label: "What we do" },
+  { href: "#rates", label: "Rates" },
+  { href: "#process", label: "Steps" },
+  { href: "#work", label: "Our homes" },
+  { href: "#faq", label: "Questions" },
 ];
 
 export default function Header() {
@@ -29,8 +30,8 @@ export default function Header() {
               {link.label}
             </a>
           ))}
-          <a className="btn" href="#quote" style={{ padding: '9px 16px' }}>
-            Free talk
+          <a className="btn" href="#quote" style={{ padding: "9px 16px" }}>
+            Enquiry Now
           </a>
         </nav>
       </div>

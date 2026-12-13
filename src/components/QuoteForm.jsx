@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 const homeTypes = ['2 BHK apartment', '3 BHK apartment', '4 BHK or villa', 'Own house'];
 const budgets = ['₹5–10 lakh', '₹10–20 lakh', '₹20–40 lakh', 'Above ₹40 lakh'];
+const WHATSAPP_NUMBER = '910000000000';
 
 export default function QuoteForm() {
   const [name, setName] = useState('');
@@ -10,6 +11,7 @@ export default function QuoteForm() {
   const [budget, setBudget] = useState(budgets[0]);
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState('');
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -23,7 +25,17 @@ export default function QuoteForm() {
       return;
     }
     setError('');
+    const text = [
+      'Hello Divine Design, I would like a free price.',
+      `Name: ${name.trim()}`,
+      `Mobile: ${phone.trim()}`,
+      `Type of home: ${homeType}`,
+      `Budget: ${budget}`,
+    ].join('\n');
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    setWhatsappUrl(url);
     setSubmitted(true);
+    window.open(url, '_blank', 'noopener');
   }
 
   return (
@@ -67,14 +79,23 @@ export default function QuoteForm() {
           <button className="btn" type="submit">
             Send my details
           </button>
-          <p role="alert" style={{ color: '#b3261e', fontSize: '.9rem', marginTop: 10 }}>
-            {error}
-          </p>
+          {error && (
+            <p role="alert" style={{ color: '#b3261e', fontSize: '.9rem', marginTop: 10 }}>
+              {error}
+            </p>
+          )}
         </form>
       )}
       <div className={`ok${submitted ? ' show' : ''}`} role="status">
         <h3>Thank you</h3>
-        <p>We got your details. Our designer will call you soon.</p>
+        <p>We are opening WhatsApp with your details. If it did not open, tap below.</p>
+        {whatsappUrl && (
+          <p style={{ marginTop: 14 }}>
+            <a className="btn" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              Open WhatsApp
+            </a>
+          </p>
+        )}
       </div>
     </div>
   );

@@ -13,6 +13,7 @@ import Faq from './components/Faq.jsx';
 import Cta from './components/Cta.jsx';
 import Footer from './components/Footer.jsx';
 import StickyBar from './components/StickyBar.jsx';
+import OfferPopup from './components/OfferPopup.jsx';
 
 export default function App() {
   const [slide, setSlide] = useState(0);
@@ -35,6 +36,7 @@ export default function App() {
       </main>
       <Footer />
       <StickyBar />
+      <OfferPopup />
     </>
   );
 }

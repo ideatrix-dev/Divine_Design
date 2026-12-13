@@ -1,10 +1,12 @@
+const DISCOUNT = 0.05;
+
 const rates = [
-  { item: 'TV unit', rate: '₹950' },
-  { item: 'Kitchen – normal laminate', rate: '₹1,350' },
-  { item: 'Kitchen – acrylic laminate', rate: '₹1,650' },
-  { item: 'Kitchen loft / overhead unit', rate: '₹1,100' },
-  { item: 'Room wardrobes', rate: '₹1,100' },
-  { item: 'Pooja unit', rate: '₹1,350' },
+  { item: 'TV unit', price: 950 },
+  { item: 'Kitchen – normal laminate', price: 1350 },
+  { item: 'Kitchen – acrylic laminate', price: 1650 },
+  { item: 'Kitchen loft / overhead unit', price: 1100 },
+  { item: 'Room wardrobes', price: 1100 },
+  { item: 'Pooja unit', price: 1350 },
 ];
 
 const materialGroups = [
@@ -13,37 +15,42 @@ const materialGroups = [
   { title: 'Laminates', items: ['Pebble Decor', 'Vigro', 'Century', 'Times of'] },
 ];
 
+const inr = (value) => `₹${value.toLocaleString('en-IN')}`;
+
 export default function Pricing() {
   return (
     <section id="rates">
       <div className="wrap">
         <div className="head">
-          <span className="offer-badge">Special offer price</span>
+          <span className="offer-badge">5% off opening offer</span>
           <h2>Clear rates, no surprises</h2>
           <p>
-            Special offer prices on all our work with trusted materials. Your final quote is
-            fixed after we measure your home. You can also work with materials of your choice.
+            Opening offer: get 5% off on our current prices with trusted materials. Your final
+            quote is fixed after we measure your home. You can also work with materials of your
+            choice.
           </p>
         </div>
         <table className="rates">
           <thead>
             <tr>
               <th scope="col">Work</th>
-              <th scope="col">Offer price per sq ft</th>
+              <th scope="col">Current price / sq ft</th>
+              <th scope="col">Offer price / sq ft</th>
             </tr>
           </thead>
           <tbody>
             {rates.map((row) => (
               <tr key={row.item}>
                 <td>{row.item}</td>
-                <td>{row.rate}</td>
+                <td className="price-old">{inr(row.price)}</td>
+                <td className="price-new">{inr(Math.round(row.price * (1 - DISCOUNT)))}</td>
               </tr>
             ))}
           </tbody>
         </table>
         <p className="rates-note">
-          Offer prices are indicative. Final offer price is confirmed in writing before work
-          begins.
+          Offer prices include 5% off current rates and are indicative. Final offer price is
+          confirmed in writing before work begins.
         </p>
         <div className="brands">
           {materialGroups.map((group) => (
